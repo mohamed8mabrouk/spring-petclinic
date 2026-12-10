@@ -19,7 +19,7 @@ spec:
         - name: ghcr-pull
       containers:
         - name: petclinic
-          image: ghcr.io/mohamed8mabrouk/spring-petclinic:4e0d892ae08da435ad1fce3885491676357dc5f1
+          image: ghcr.io/mohamed8mabrouk/spring-petclinic:b89936afdbb0966cb75906bdb826723f98ca878f
           ports:
             - containerPort: 8080
           resources:
