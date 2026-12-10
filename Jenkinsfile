@@ -12,7 +12,7 @@ pipeline {
     }
     stage('Deploy') {
       steps {
-        sshagent(['ec2-key']) {
+        sshagent(['root']) {
           sh '''
             ssh -o StrictHostKeyChecking=no -p 2200 ec2-user@host.docker.internal "mkdir -p ~/app"
             scp -o StrictHostKeyChecking=no -P 2200 -r ./* ec2-user@host.docker.internal:~/app/
