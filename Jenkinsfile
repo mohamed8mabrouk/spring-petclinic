@@ -22,7 +22,7 @@ stage('Deploy') {
       $SSH "pkill -f app.jar || true"
       $SSH "nohup java -jar /root/app/app.jar --server.port=3000 > /root/app/app.log 2>&1 < /dev/null &"
       sleep 40
-      curl -fsS http://host.docker.internal:3000 > /dev/null
+      curl -fsS host.docker.internal:3000 > /dev/null
     '''
   }
 }
