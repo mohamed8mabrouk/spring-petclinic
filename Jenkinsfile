@@ -16,7 +16,7 @@ pipeline {
 stage('Deploy') {
   steps {
     sh '''
-      SSH="ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p 2200 root@host.docker.internal"
+      SSH="ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p 2200 root@localhost"
       $SSH "mkdir -p /root/app"
       scp -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -P 2200 target/*.jar root@host.docker.internal:/root/app/app.jar.new
 
